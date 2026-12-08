@@ -1,7 +1,6 @@
 package notesapp;
 
 import java.io.*;
-import java.sql.SQLOutput;
 import java.util.ArrayList;
 
 public class NotesManager {
@@ -60,5 +59,19 @@ public class NotesManager {
         }catch(IOException e){
             System.out.println("No saved notes found.");
         }
+    }
+    public void deleteNotes(int  choice){
+
+        if(notes.isEmpty()){
+            System.out.println("No notes available");
+            return;
+        }
+
+        if (choice < 1 || choice > notes.size()) {
+            System.out.println("Invalid note number. ");
+            return;
+        }
+        notes.remove(choice -1);
+        System.out.println("Note deleted successfully.");
     }
 }
