@@ -22,7 +22,7 @@ public class NotesManager {
         }
         else{
             for(int i = 0; i < notes.size(); i++){
-                System.out.println((i + 1 + ". " + notes.get(i)));
+                System.out.println((i + 1 + ". " + notes.get(i).getContent()));
             }
             System.out.println();
 
