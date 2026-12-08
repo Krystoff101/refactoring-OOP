@@ -23,6 +23,14 @@ public class NotesManager {
 
         }
     }
+    public Note deleteNote(int index){
+
+        if(index >= 0 && index < notes.size()){
+            return notes.remove(index);
+        }
+
+        return null;
+    }
 
 
 }
