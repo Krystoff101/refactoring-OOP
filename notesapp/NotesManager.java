@@ -1,9 +1,16 @@
 package notesapp;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 
 public class NotesManager {
-    private ArrayList<Note> notes = new ArrayList<>();
+    private final String filePath = "notes.txt";
+    private ArrayList<Note> notes;
+    public NotesManager(){
+        notes = new ArrayList<>();
+    }
 
     public void addNote(String content){
         notes.add(new Note(content));
@@ -30,6 +37,16 @@ public class NotesManager {
         }
 
         return null;
+    }
+    public void saveNotes(){
+        try(FileWriter writer = new FileWriter(filePath)){
+            for(Note note: notes){
+                writer.write(note.getContent() + "\n");
+            }
+        }catch(IOException e){
+            System.out.println("ERROR! saving file " + e.getMessage());
+
+        }
     }
 
 
