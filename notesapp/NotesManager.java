@@ -1,7 +1,6 @@
 package notesapp;
 
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.sql.SQLOutput;
 import java.util.ArrayList;
 
@@ -49,5 +48,17 @@ public class NotesManager {
         }
     }
 
-
+    public void loadNote(){
+        notes.clear();
+        try(BufferedReader reader = new BufferedReader(new FileReader(filePath))){
+            String line;
+            while((line = reader.readLine()) != null){
+                Note note = new Note(line);
+                notes.add(note);
+            }
+            System.out.println("Notes loaded successfully.");
+        }catch(IOException e){
+            System.out.println("No saved notes found.");
+        }
+    }
 }
