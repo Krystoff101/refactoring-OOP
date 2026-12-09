@@ -20,9 +20,18 @@ public class ExpenseManager {
         }
             for(int i = 0; i < expenses.size(); i++){
                 Expense expense = expenses.get(i);
-                System.out.println((i + 1) + "." + expense.getDescription() + "- $" + expense.getAmount());
+                System.out.println((i + 1) + ". " + expense.getDescription() + "- $" + expense.getAmount());
 
              }
 
     }
+    public double getTotalExpense(){
+        double total = 0;
+        for(int i = 0; i < expenses.size();i++){
+            Expense expense = expenses.get(i);
+            total += expense.getAmount();
+        }
+        return total;
+    }
+
 }
