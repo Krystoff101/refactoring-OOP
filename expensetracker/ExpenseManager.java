@@ -1,7 +1,6 @@
 package expensetracker;
 
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 
 public class ExpenseManager {
@@ -9,7 +8,7 @@ public class ExpenseManager {
     private final String filePath = "Expense.txt";
     private ArrayList<Expense> expenses;
 
-    private ExpenseManager(){
+    public ExpenseManager(){
         expenses = new ArrayList<>();
     }
 
@@ -26,6 +25,7 @@ public class ExpenseManager {
                 System.out.println((i + 1) + ". " + expense.getDescription() + "- $" + expense.getAmount());
 
              }
+            System.out.println();
 
     }
     public double getTotalExpense(){
@@ -55,5 +55,21 @@ public class ExpenseManager {
             System.out.println("ERROR! saving file " + e.getMessage());
 
         }
+    }
+    public void loadExpenses(){
+
+        String line;
+        try( BufferedReader reader = new BufferedReader(new FileReader(filePath))){
+            while((line = reader.readLine()) != null){
+                String[] parts = line.split(",");
+                String description = parts[0];
+                double amount = Double.parseDouble(parts[1]);
+                expenses.add(new Expense(description,amount));
+            }
+
+        }catch(IOException e){
+            System.out.println("No save expenses" +  e.getMessage());
+        }
+
     }
 }
