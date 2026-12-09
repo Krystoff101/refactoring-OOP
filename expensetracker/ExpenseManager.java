@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class ExpenseManager {
 
+    private final String filePath = "Expense.txt";
     private ArrayList<Expense> expenses;
 
     private ExpenseManager(){
@@ -32,6 +33,16 @@ public class ExpenseManager {
             total += expense.getAmount();
         }
         return total;
+    }
+    public Expense deleteExpense(int index){
+        if(expenses.isEmpty()){
+            System.out.println("No Expenses available.");
+            return null;
+        }
+        if (index >= 0 && index < expenses.size() ){
+            return expenses.remove(index);
+        }
+        return null;
     }
 
 }
