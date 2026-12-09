@@ -13,5 +13,16 @@ public class ExpenseManager {
     public void addExpense(String description, double amount){
         expenses.add(new Expense(description, amount));
     }
+    public void viewExpense(){
+        if(expenses.isEmpty()) {
+            System.out.println("No expenses found.");
+            return;
+        }
+            for(int i = 0; i < expenses.size(); i++){
+                Expense expense = expenses.get(i);
+                System.out.println((i + 1) + "." + expense.getDescription() + "- $" + expense.getAmount());
 
+             }
+
+    }
 }
