@@ -1,5 +1,7 @@
 package expensetracker;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class ExpenseManager {
@@ -44,5 +46,14 @@ public class ExpenseManager {
         }
         return null;
     }
+    public void saveExpenses(){
+        try( FileWriter writer = new FileWriter(filePath)){
+            for(Expense expense : expenses){
+                writer.write(expense.getDescription() + "," + expense.getAmount() + "\n");
+            }
+        }catch(IOException e){
+            System.out.println("ERROR! saving file " + e.getMessage());
 
+        }
+    }
 }
