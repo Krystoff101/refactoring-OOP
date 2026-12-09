@@ -12,6 +12,7 @@ public class NotesManager {
 
     public void addNote(String content){
         notes.add(new Note(content));
+        System.out.println("Note Added");
 
     }
 
@@ -28,8 +29,8 @@ public class NotesManager {
 
         }
     }
-    public Note deleteNote(int index){
-
+    public Note deleteNote(int choice){
+        int index = choice -1;
         if(index >= 0 && index < notes.size()){
             return notes.remove(index);
         }
