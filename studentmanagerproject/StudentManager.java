@@ -9,8 +9,18 @@ public class StudentManager {
         students = new ArrayList<>();
     }
 
-    public void AddStudent(String name, int age){
+    public void AddStudents(String name, int age){
         students.add(new Student(name, age));
+    }
+    public void viewStudents(){
+        if(students.isEmpty()){
+            System.out.println("No students found");
+            return;
+        }
+        for(Student student : students){
+            System.out.println(student);
+        }
+        System.out.println();
     }
 
 
