@@ -1,5 +1,7 @@
 package studentmanagerproject;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -45,6 +47,22 @@ public class StudentManager {
         }catch(IOException e){
             System.out.println("Error Saving File!!! " + e.getMessage());
         }
+    }
+    public void loadStudents(){
+        String line;
+        try(BufferedReader reader = new BufferedReader(new FileReader(filePath));){
+            while((line = reader.readLine()) != null){
+                String[] parts = line.split(",");
+                String name = parts[0];
+                int age = Integer.parseInt(parts[1]);
+                students.add(new Student(name, age));
+            }
+
+        }catch(IOException e){
+            System.out.println("No save found" + e.getMessage());
+        }
+
+
     }
 
 
