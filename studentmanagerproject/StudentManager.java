@@ -14,7 +14,7 @@ public class StudentManager {
         students = new ArrayList<>();
     }
 
-    public void AddStudents(String name, int age){
+    public void addStudent(String name, int age){
         students.add(new Student(name, age));
     }
     public void viewStudents(){
@@ -22,12 +22,12 @@ public class StudentManager {
             System.out.println("No students found");
             return;
         }
-        for(Student student : students){
-            System.out.println(student);
+        for(int i = 0; i < students.size(); i++){
+            System.out.println((i + 1) + ". " + students.get(i));
         }
         System.out.println();
     }
-    public Student deleteStudents(int index){
+    public Student deleteStudent(int index){
         if(students.isEmpty()){
             System.out.println("No students found");
             return null;
@@ -49,17 +49,20 @@ public class StudentManager {
         }
     }
     public void loadStudents(){
+        students.clear();
         String line;
-        try(BufferedReader reader = new BufferedReader(new FileReader(filePath));){
+        try(BufferedReader reader = new BufferedReader(new FileReader(filePath))){
             while((line = reader.readLine()) != null){
                 String[] parts = line.split(",");
-                String name = parts[0];
-                int age = Integer.parseInt(parts[1]);
-                students.add(new Student(name, age));
+                if(parts.length == 2){
+                    String name = parts[0].trim();
+                    int age = Integer.parseInt(parts[1].trim());
+                    students.add(new Student(name, age));
+                }
             }
 
         }catch(IOException e){
-            System.out.println("No save found" + e.getMessage());
+            System.out.println("No save found " + e.getMessage());
         }
 
 
