@@ -1,8 +1,11 @@
 package studentmanagerproject;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class StudentManager {
+    private final String filePath = "studentsRecord.txt";
     private ArrayList<Student> students;
 
     public StudentManager(){
@@ -32,6 +35,16 @@ public class StudentManager {
         }
         return  null;
 
+    }
+    public void saveStudents(){
+        try(FileWriter writer = new FileWriter(filePath)){
+            for(Student student : students){
+                writer.write(student.getName() + "," + student.getAge() + "\n");
+            }
+
+        }catch(IOException e){
+            System.out.println("Error Saving File!!! " + e.getMessage());
+        }
     }
 
 
