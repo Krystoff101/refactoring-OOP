@@ -22,6 +22,17 @@ public class StudentManager {
         }
         System.out.println();
     }
+    public Student deleteStudents(int index){
+        if(students.isEmpty()){
+            System.out.println("No students found");
+            return null;
+        }
+        if(index >= 0 && index < students.size()){
+            return students.remove(index);
+        }
+        return  null;
+
+    }
 
 
 }
